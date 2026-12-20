@@ -1,0 +1,19 @@
+name: BlackBox source checks
+on:
+  push:
+    branches: [master, ci/blackbox-runners-01a29294]
+permissions:
+  contents: read
+jobs:
+  source:
+    if: github.actor == 'edwardjones3976' && github.repository == 'edwardjones3976/aesop-learning-lab'
+    runs-on: [self-hosted, blackbox-linux-1]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Source checks
+        shell: bash
+        run: |
+          python3 -m compileall -q src tests
